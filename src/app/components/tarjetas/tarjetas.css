@@ -1,0 +1,12 @@
+a {
+    padding: 10px;
+
+}
+a:hover {
+    background-color: #f0f0f0;
+    font-size: 20px;
+}
+.card-img-top {
+    height: 400px;      /* Ajusta la altura según lo que prefieras */
+    object-fit: cover;  /* Recorta la imagen para que todas tengan el mismo tamaño */
+}

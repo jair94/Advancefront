@@ -1,0 +1,98 @@
+<header>
+  <app-menu></app-menu>
+</header>
+
+<h2 class="text-center text-primary">Gestión Productos</h2>
+
+<section class="m-4">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between">
+      <span>Productos</span>
+      <i class="fa-solid fa-circle-plus text-primary"
+         data-bs-toggle="modal"
+         data-bs-target="#productoModal"
+         (click)="limpiarFormulario()"></i>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(producto of productos; track producto.id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.descripcion }}</td>
+            <td>${{ producto.precio }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>{{ producto.categoria?.nombre }}</td>
+            <td>
+              <i class="fa-solid fa-pen-to-square text-info"
+                 data-bs-toggle="modal"
+                 data-bs-target="#productoModal"
+                 (click)="editarProducto(producto)"></i>
+              &nbsp;
+              <i class="fa-solid fa-trash-can text-danger"
+                 (click)="eliminarProducto(producto.id!)"></i>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal para producto -->
+  <div class="modal fade" id="productoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form (submit)="guardarProducto($event)">
+          <div class="modal-header bg-info">
+            <h5 class="modal-title">Producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label>Nombre:</label>
+              <input type="text" class="form-control" id="nombreInput" name="nombre" placeholder="Nombre del producto" required />
+            </div>
+            <div class="mb-3">
+              <label>Descripción:</label>
+              <textarea class="form-control" id="descripcionInput" name="descripcion" placeholder="Descripción del producto"></textarea>
+            </div>
+            <div class="mb-3">
+              <label>Precio:</label>
+              <input type="number" class="form-control" id="precioInput" name="precio" placeholder="Precio" required />
+            </div>
+            <div class="mb-3">
+              <label>Stock:</label>
+              <input type="number" class="form-control" id="stockInput" name="stock" placeholder="Cantidad en stock" required />
+            </div>
+            <div class="mb-3">
+              <label>ID Categoría:</label>
+              <input type="number" class="form-control" id="categoriaInput" name="categoriaId" placeholder="ID de categoría" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <app-redes></app-redes>
+</footer>

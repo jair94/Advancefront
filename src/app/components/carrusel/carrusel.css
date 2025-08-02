@@ -1,0 +1,10 @@
+img{
+    width: 80%;
+    height: 800px; /* Puedes ajustar la altura según lo que necesites */
+    object-fit: cover;
+    margin-left: 0;
+}
+.carrusel-img {
+    height: 350px;       /* Ajusta la altura según lo que prefieras */
+    object-fit: cover;   /* Recorta la imagen para que todas tengan el mismo tamaño */
+}
